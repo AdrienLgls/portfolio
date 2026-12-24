@@ -1,0 +1,22 @@
+/* Sans JavaScript : ni carte ni mouette, une simple page à lire. */
+#carte, #mouette, .trajet, .annonce { display: none; }
+.barre, .devant, .nom span, .intro, .iles a, .tirage, .medaillon, .medaillon span, .medaillon img, .parcours h2, .parcours li { position: static; }
+.accueil { height: auto; padding: 8vh var(--m) 0; }
+.devant { height: auto; pointer-events: auto; }
+.nom { font-size: clamp(3.6rem, 12vw, 9rem); line-height: .87; margin-bottom: 1.6rem; }
+.nom span { display: block; }
+.iles { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2.4rem; }
+.iles a { padding-left: 0; }
+.etape, .parcours, .contact { min-height: 0; padding: 12vh var(--m) 0; }
+.etape[data-cote] .fiche { width: auto; max-width: 40rem; margin: 0; }
+.tirages { display: flex; gap: 16px; margin-top: 1.6rem; clear: both; }
+.tirage { max-width: 34rem; }
+.telephone { max-width: 11rem; }
+.parcours h2, .parcours li, .parcours li .etiquette { opacity: 1; translate: none; scale: 1; }
+.parcours ol { display: grid; gap: 1.2rem; margin-top: 1.8rem; justify-items: start; }
+.savoirs { margin-top: 12vh; }
+.strate { padding-top: 0; }
+.fond, .titre .fond { inset: 0; }
+.medaillon { max-width: 16rem; margin-top: 2rem; }
+.medaillon span { display: block; clip-path: none; }
+.medaillon img { width: 100%; transform: none; }

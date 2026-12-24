@@ -1,366 +1,177 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Adrien Leglise</title>
-
-    <!-- Polices Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome (Icônes) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-
-    <!-- Feuille de style personnalisée -->
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrien Leglise, développeur full-stack</title>
+<meta name="description" content="Développeur full-stack et cofondateur d’Hyrid, je conçois des applications web et mobiles : Ironeo, Koacheo, et un stage en IA au CEA.">
+<link rel="canonical" href="https://adrienlgls.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://adrienlgls.github.io/portfolio/">
+<meta property="og:title" content="Adrien Leglise, développeur full-stack">
+<meta property="og:description" content="Développeur full-stack et cofondateur d’Hyrid, je conçois des applications web et mobiles : Ironeo, Koacheo, et un stage en IA au CEA.">
+<meta property="og:image" content="https://adrienlgls.github.io/portfolio/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une carte en papier découpé rouge et blanc, avec une île par projet, et le nom d’Adrien Leglise">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/mouette.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><link rel="stylesheet" href="css/sans-script.css"></noscript>
+<script>
+/* Le nom et les îles sont posés par le script : ils attendent d'être à leur place pour apparaître. */
+document.documentElement.classList.add('attente');
+setTimeout(function () { document.documentElement.classList.remove('attente'); }, 4000);
+</script>
+<script defer src="js/mouette.js"></script>
+<script defer src="js/iles.js"></script>
+<script defer src="js/vagues.js"></script>
+<script defer src="js/carte.js"></script>
+<script defer src="js/portfolio.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Adrien Leglise","url":"https://adrienlgls.github.io/portfolio/","jobTitle":"Développeur full-stack","worksFor":{"@type":"Organization","name":"Hyrid","url":"https://hyrid.fr"},"sameAs":["https://github.com/AdrienLgls","https://www.linkedin.com/in/adrien-leglise-b38b7b335/"]}</script>
 </head>
 <body>
+<a class="evitement" href="#projets">Aller aux projets</a>
+<canvas id="carte" aria-hidden="true"></canvas>
 
-    <!-- =========== HEADER START =========== -->
-    <header class="site-header" id="siteHeader">
-        <div class="container header-container">
-            <div class="site-logo">
-                <a href="#hero" aria-label="Accueil">
-                    <img src="img/homeDetour.png" alt="Logo Adrien Leglise - Accueil">
-                </a>
-            </div>
-            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav class="main-nav">
-                <ul id="navLinks">
-                    <li><a href="#about" class="nav-link">À Propos</a></li>
-                    <li><a href="#skills" class="nav-link">Compétences</a></li>
-                    <li><a href="#projects" class="nav-link">Projets</a></li>
-                    <li><a href="#process" class="nav-link">Parcours</a></li>
-                    <li><a href="#contact" class="nav-link contact-button-nav">Contactez-moi <span class="arrow">→</span></a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <!-- =========== HEADER END =========== -->
+<header class="barre" id="barre">
+  <a class="logo" id="logo" href="#accueil" aria-label="Adrien Leglise, revenir à la carte entière"><svg viewBox="130 92 756 840" aria-hidden="true"><path fill="#f0122d" d="M250 440C262 445 276 446 289 448.7C334 458.4 346 474 371 508C340 535.3 303 556 266 574.4C243 586 220 595 205.4 608C160 648.5 141 803 137.3 864C136.3 881 135.5 903 137.8 914.5C139.6 923.6 145 925.6 152.5 921.5C196 897.6 260 736.3 305.3 693C332 667.5 396 636.7 431 618C452 606.8 479 589 499 587.5C550.6 583.4 591 669.3 624 669.4C635.5 669.4 646.8 660.6 655 654.6C669 644.4 691 624.6 698 614.6C701.6 609.4 702.6 605.8 700.8 604.2C689.6 597.4 677 593.4 663.6 588.4C627 574.4 599 559 572.8 529.5C571.8 521 573.4 516.4 575.7 509.6C583.2 486.8 605.4 450.2 616.5 425.7C633 389.4 667 289.3 688 265.6C717.5 232.9 862 141 876 111.6C880 103.2 877 98.6 867 99.8C850.7 101.8 767.5 125.3 746.6 131.4C701.4 144.6 606.4 176 572.4 206.2C535 239.5 522.3 356.2 469.2 414.4C463 421.2 457 427.8 450.2 431.5C424 445.4 395.2 412.6 364 410.6C334.5 408.7 328 424.4 308 430.2C286 436.6 272 428 250 440Z"/></svg></a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <main>
-        <!-- =========== HERO SECTION START =========== -->
-        <section class="section hero-section " id="hero">
-            <!-- <div class="hero-image-container">
-                 L'image de fond est définie en CSS, l'icône est un placeholder
-                 <i class="fas"></i>
-            </div> -->
-            <div class="container">
-                 <div class="hero-content-wrapper">
-                    <div class="hero-content">
-                        <h1 class="reveal-on-scroll">
-                            <span class="hero-line">Adrien Leglise</span>
-                            <span class="hero-line accent-text">Développeur</span>
-                            <span class="hero-line ">Full Stack</span>
-                            <!--<span class="hero-line accent-text">Créativité.</span>-->
-                        </h1>
-                    </div>
-                    <a href="#about" class="scroll-down-circle reveal-on-scroll" data-delay="300" aria-label="En savoir plus">
-                        Scroll
-                    </a>
-                </div>
-            </div>
-            <div class="subtle-wave-container wave-bottom">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-        </section>
-        <!-- =========== HERO SECTION END =========== -->
-
-        <!-- =========== ABOUT SECTION START =========== -->
-        <section class="section about-section section-bandeau" id="about">
-            <div class="subtle-wave-container wave-top">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-            <div class="container">
-                <div class="about-content reveal-on-scroll">
-                    <h2 class="wavy-underline left-aligned-title">À Propos.</h2>
-                    <p>Bonjour, je m'appelle Adrien LEGLISE. Je viens de terminer mon BUT Informatique, enrichi par une année à l'international à l'UQAC, au Canada.</p>
-                    <p>Aujourd'hui, j'ai créé Hyrid avec trois collaborateurs. Nous concevons des applications web, des sites et des produits numériques spécialisés, en gardant une approche simple : comprendre le besoin, livrer proprement et améliorer avec les retours terrain.</p>
-                </div>
-                <div class="about-image reveal-on-scroll" data-delay="200">
-                    <!-- Assurez-vous que cette image est dans votre dossier img/ -->
-                    <img src="img/Moi.png" alt="Adrien Leglise">
-                </div>
-            </div>
-
-            <div class="subtle-wave-container wave-bottom">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-
-        </section>
-        <!-- =========== ABOUT SECTION END =========== -->
-
-        <!-- =========== SKILLS SECTION START =========== -->
-        <section class="section skills-section section-bandeau" id="skills">
-            <div class="subtle-wave-container wave-top">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-            <div class="container">
-                <h2 class="reveal-on-scroll wavy-underline centered-title">Compétences Acquises.</h2>
-                <div class="skills-grid">
-                    <div class="skill-panel reveal-on-scroll">
-                        <span class="skill-label">Compétences techniques</span>
-                        <h3>Analyser, préparer et modéliser des données</h3>
-                        <p>À l'UQAC, j'ai travaillé sur un projet de science des données autour des prix négatifs de l'électricité. J'ai manipulé des séries temporelles, préparé des variables métier et évalué des modèles de classification sur un problème déséquilibré.</p>
-                        <ul class="skill-list">
-                            <li>Python, pandas, scikit-learn</li>
-                            <li>Feature engineering temporel</li>
-                            <li>SQL, R et visualisation de données</li>
-                        </ul>
-                    </div>
-                    <div class="skill-panel reveal-on-scroll" data-delay="150">
-                        <span class="skill-label">Compétences transversales</span>
-                        <h3>Travailler dans un cadre nouveau et collectif</h3>
-                        <p>L'année à l'international m'a appris à m'adapter rapidement à une nouvelle organisation de cours, à clarifier mon rôle dans une équipe et à rendre mon travail compréhensible pour les autres membres du projet.</p>
-                        <ul class="skill-list">
-                            <li>Autonomie et adaptation interculturelle</li>
-                            <li>Communication technique et restitution</li>
-                            <li>Organisation, documentation et esprit critique</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="subtle-wave-container wave-bottom">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-        </section>
-        <!-- =========== SKILLS SECTION END =========== -->
-
-        <!-- =========== PROJECTS SECTION START =========== -->
-        <section class="section projects-section " id="projects">
-            <div class="subtle-wave-container wave-top">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-            <div class="container">
-                <h2 class="reveal-on-scroll wavy-underline centered-title">Projets Récents.</h2>
-                <div class="projects-grid">
-                    <!-- Projet 1 -->
-                    <div class="project-card reveal-on-scroll">
-                        <a href="#" class="project-link" data-modal-id="modalElectricity">
-                            <div class="project-image-wrapper">
-                                <img src="img/electricity-forecast.png" alt="Comparaison des horizons de prédiction des prix négatifs">
-                            </div>
-                            <div class="project-content">
-                                <h3>Prédiction des prix négatifs de l'électricité</h3>
-                                <p class="project-description">Projet UQAC de science des données visant à anticiper les épisodes de prix day-ahead négatifs sur le marché électrique danois.</p>
-                                <div class="project-tech"><span>Python</span><span>Data Science</span><span>Machine Learning</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 2 -->
-                    <div class="project-card reveal-on-scroll" data-delay="150">
-                        <a href="#" class="project-link" data-modal-id="modalIroneo">
-                            <div class="project-image-wrapper">
-                                <img src="img/ironeo.png" alt="Capture de la page d'accueil Ironeo">
-                            </div>
-                            <div class="project-content">
-                                <h3>Ironeo</h3>
-                                <p class="project-description">Plateforme full-stack dédiée à la musculation : contenus éducatifs, programmes, suivi des séances, progression et abonnement.</p>
-                                <div class="project-tech"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Mobile</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 3 -->
-                    <div class="project-card reveal-on-scroll" data-delay="300">
-                        <a href="#" class="project-link" data-modal-id="modalHyrid">
-                            <div class="project-image-wrapper">
-                                <img src="img/hyrid.png" alt="Capture de la page d'accueil Hyrid">
-                            </div>
-                            <div class="project-content">
-                                <h3>Site Hyrid</h3>
-                                <p class="project-description">Site vitrine de l'entreprise créée avec mes collaborateurs pour présenter nos applications web spécialisées et notre studio produit.</p>
-                                <div class="project-tech"><span>Next.js</span><span>TypeScript</span><span>SEO</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 4 -->
-                    <div class="project-card reveal-on-scroll" data-delay="150">
-                        <a href="#" class="project-link" data-modal-id="modalCeaStage">
-                            <div class="project-image-wrapper">
-                                <img src="img/cea-stage.png" alt="Dispositif d'imagerie lensless utilisé pour observer des colonies bactériennes">
-                            </div>
-                            <div class="project-content">
-                                <h3>Stage CEA - IA et bactéries</h3>
-                                <p class="project-description">Stage au CEA Grenoble autour du projet SIMBLE : préparation de données lensless et optimisation de modèles IA pour identifier des espèces bactériennes.</p>
-                                <div class="project-tech"><span>Python</span><span>PyTorch</span><span>Deep Learning</span><span>Vision</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 5 -->
-                    <div class="project-card reveal-on-scroll" data-delay="300">
-                        <a href="#" class="project-link" data-modal-id="modalHardis">
-                            <div class="project-image-wrapper">
-                                <!-- Mettez le vrai chemin de l'image ou laissez pour JS -->
-                                <img src="img/artswipe1.png" alt="Artswipe">
-                            </div>
-                            <div class="project-content">
-                                <h3>Artswipe</h3>
-                                <p class="project-description">Promouvoir les musées en recommandant aux utilisateurs des musées selon leurs préférences picturales.</p>
-                                <div class="project-tech"><span>React</span><span>Node.js</span><span>SQL</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 6 -->
-                    <div class="project-card reveal-on-scroll" data-delay="150">
-                        <a href="#" class="project-link" data-modal-id="modalPresse">
-                            <div class="project-image-wrapper">
-                                <img src="img/ia.png" alt="Analyse Presse">
-                            </div>
-                            <div class="project-content">
-                                <h3>Projet personnel machine learning</h3>
-                                <p class="project-description">Entraînement d’un modèle de Deep Learning simulant l’atterrissage autonome d’une fusée sur la surface lunaire en 2D.</p>
-                                <div class="project-tech"><span>Python</span><span>IA</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 7 -->
-                    <div class="project-card reveal-on-scroll" data-delay="300">
-                         <a href="#" class="project-link" data-modal-id="modalNutriscore">
-                            <div class="project-image-wrapper">
-                                <img src="img/nutriscore.png" alt="Analyse Nutriscore">
-                            </div>
-                            <div class="project-content">
-                                <h3>Analyse Data Nutriscore</h3>
-                                <p class="project-description">Réalisation d'une étude contenant des graphiques pour répondre à une question précise, rédigée en anglais, en se basant sur l'analyse de données relatives au nutriscore.</p>
-                                <div class="project-tech"><span>SQL</span><span>R</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Projet 8 -->
-                    <div class="project-card reveal-on-scroll" data-delay="150">
-                        <a href="#" class="project-link" data-modal-id="modalAI">
-                            <div class="project-image-wrapper">
-                                <img src="img/debian.png" alt="Guide Debian">
-                            </div>
-                            <div class="project-content">
-                                <h3>Réalisation d'un guide d'installation d'un serveur Debian</h3>
-                                <p class="project-description">Réalisation d'un guide d'installation d'un serveur Debian 12.</p>
-                                <div class="project-tech"><span>Linux</span><span>Apache</span><span>PostgreSQL</span></div>
-                            </div>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-            <div class="subtle-wave-container wave-bottom">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-        </section>
-        <!-- =========== PROJECTS SECTION END =========== -->
-
-        <!-- =========== PROCESS SECTION START =========== -->
-        <section class="section process-section section-bandeau" id="process">
-            <div class="subtle-wave-container wave-top">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-            <div class="container">
-                <h2 class="reveal-on-scroll wavy-underline centered-title">Mon Parcours.</h2>
-                <div class="process-steps">
-	                     <div class="process-step reveal-on-scroll">
-	                        <span class="step-number">01.</span>
-	                        <h3>Mon Bac</h3>
-	                        <p>J'ai obtenu un baccalauréat général avec les spécialités Mathématiques et Numérique et Sciences Informatiques (NSI).</p>
-	                    </div>
-	                    <div class="process-step reveal-on-scroll" data-delay="150">
-	                        <span class="step-number">02.</span>
-	                        <h3>Mon BUT Informatique</h3>
-	                        <p>J'ai terminé mon BUT Informatique à Grenoble, où j'ai consolidé mes bases en développement web, bases de données, gestion de projet et programmation.</p>
-	                    </div>
-	                    <div class="process-step reveal-on-scroll" data-delay="300">
-	                        <span class="step-number">03.</span>
-	                        <h3>Mon stage au CEA</h3>
-	                        <p>Au CEA Grenoble, j'ai travaillé sur un projet d'IA appliqué à la classification d'images de bactéries, avec un contexte scientifique exigeant et des données issues de l'imagerie lensless.</p>
-	                    </div>
-	                    <div class="process-step reveal-on-scroll" data-delay="450">
-	                        <span class="step-number">04.</span>
-	                        <h3>Mon année à l'UQAC</h3>
-	                        <p>J'ai effectué une année à l'international au Canada, avec des projets orientés data, web avancé, mobile et gestion de projet.</p>
-	                    </div>
-	                    <div class="process-step reveal-on-scroll" data-delay="600">
-	                        <span class="step-number">05.</span>
-	                        <h3>Hyrid et mes projets actuels</h3>
-	                        <p>Après le BUT, j'ai créé Hyrid avec trois collaborateurs. Nous développons des sites, des applications web et des produits spécialisés comme Ironeo.</p>
-	                    </div>
-                </div>
-            </div>
-            <div class="subtle-wave-container wave-bottom">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-        </section>
-        <!-- =========== PROCESS SECTION END =========== -->
-
-        <!-- =========== CONTACT SECTION START =========== -->
-        <section class="section contact-section" id="contact">
-             <div class="subtle-wave-container wave-top">
-                <div class="subtle-wave wave-back"></div>
-                <div class="subtle-wave wave-front"></div>
-            </div>
-            <div class="container">
-                <h2 class="reveal-on-scroll wavy-underline centered-title">Contactez-moi</h2>
-                <p class="contact-intro reveal-on-scroll" data-delay="100">
-                    Si vous avez une idée de projet, envisagez une collaboration, ou souhaitez simplement discuter, je suis à votre disposition.
-                </p>
-                <a href="#" class="contact-button reveal-on-scroll" data-delay="200" data-copy-email="adrien.leglise2@gmail.com">adrien.leglise2@gmail.com</a>
-                <div class="social-links reveal-on-scroll" data-delay="300">
-                    <ul>
-                        <li><a href="https://www.linkedin.com/in/adrien-leglise-b38b7b335/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                        <li><a href="https://github.com/AdrienLgls" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <!-- =========== CONTACT SECTION END =========== -->
-    </main>
-
-    <!-- =========== FOOTER START =========== -->
-    <footer class="site-footer">
-        <div class="container">
-            <p>© <span id="currentYear"></span> Adrien Leglise. Tous droits réservés.</p>
-        </div>
-    </footer>
-    <!-- =========== FOOTER END =========== -->
-
-    <!-- =========== PROJECT MODAL START =========== -->
-    <div id="projectModal" class="modal" style="display:none;">
-        <div class="modal-content">
-            <button type="button" class="close-modal-btn">×</button>
-            <div id="modalBody">
-                <h3>Titre du Projet</h3>
-                <!-- L'image sera remplacée par JS, vous pouvez mettre un placeholder local si besoin -->
-                <img src="img/Moi.png" alt="Image du Projet">
-                <p>Description détaillée du projet...</p>
-            </div>
-        </div>
+<main id="page">
+  <section class="accueil" id="accueil" data-escale="accueil" aria-label="Accueil">
+    <div class="devant" id="devant">
+      <h1 class="nom"><span>Adrien</span> <span>Leglise</span></h1>
+      <div class="intro">
+        <p>Développeur full-stack, cofondateur d’Hyrid.<br>Je conçois des applications web et mobiles.</p>
+        <p class="intro-liens"><a class="lien" href="#projets">Voir les projets</a><a class="lien" href="#contact">Me contacter</a></p>
+      </div>
     </div>
-    <!-- =========== PROJECT MODAL END =========== -->
+    <nav class="iles" id="iles" aria-label="Les projets, une île chacun">
+      <a href="#hyrid" data-ile="hyrid">Hyrid</a>
+      <a href="#ironeo" data-ile="ironeo">Ironeo</a>
+      <a href="#koacheo" data-ile="koacheo">Koacheo</a>
+      <a href="#cea" data-ile="cea">Bactéries, CEA</a>
+    </nav>
+  </section>
+  <section id="projets" aria-label="Projets">
+    <article class="etape" id="hyrid" data-escale="hyrid" data-cote="d">
+      <div class="fiche">
+        <h2><span>Hyrid</span></h2>
+        <p class="phrase">Le studio que j’ai cofondé avec trois associés.</p>
+        <a class="lien" href="https://hyrid.fr" target="_blank" rel="noopener">hyrid.fr</a>
+        <details>
+          <summary class="lien">En savoir plus</summary>
+          <div class="plus">
+            <p><b>Depuis le printemps 2026</b><br>Studio cofondé<br>Cofondateur, développeur</p>
+            <p>Nos propres produits, du premier croquis à l’abonnement, et des sites pour d’autres entreprises. J’ai codéveloppé hyrid.fr : passage à Next.js, référencement, sécurité.</p>
+            <p class="outils">Next.js, TypeScript, Tailwind, Three.js</p>
+          </div>
+        </details>
+      </div>
+      <div class="tirages"><figure class="tirage" data-tirage="0"><img src="img/hyrid-site.webp" alt="Page d’accueil de hyrid.fr : le logo noir d’Hyrid sur fond ivoire" width="1600" height="1000" decoding="async"></figure></div>
+    </article>
 
-    <!-- AJOUT ICI: Popup de notification de copie -->
-    <div id="copyPopup" class="copy-popup">Email copié !</div>
+    <article class="etape" id="ironeo" data-escale="ironeo" data-cote="g">
+      <div class="fiche">
+        <h2><span>Ironeo</span></h2>
+        <p class="phrase">L’application de musculation qui guide chaque séance.</p>
+        <a class="lien" href="https://ironeo.com" target="_blank" rel="noopener">ironeo.com</a>
+        <details>
+          <summary class="lien">En savoir plus</summary>
+          <div class="plus">
+            <p><b>Depuis novembre 2025</b><br>Application mobile et web<br>Développeur depuis le premier commit</p>
+            <p>Première ligne de code en novembre 2025. Sur l’App Store depuis juillet 2026, en français et en anglais : programmes, séances, nutrition, progression et Iro, un assistant IA.</p>
+            <p><b>Le plus délicat</b><br>Un minuteur de repos qui reste juste même quand le téléphone met l’app en veille : il se cale sur une heure de fin, pas sur un décompte.</p>
+            <p><b>674 709</b> aliments dans la recherche nutrition</p>
+            <p class="outils">React, Capacitor, Node.js, MongoDB, Meilisearch</p>
+          </div>
+        </details>
+      </div>
+      <div class="tirages"><figure class="tirage telephone" data-tirage="0"><img src="img/ironeo-seance.webp" alt="Ironeo : séance guidée avec minuteur de repos" width="369" height="811" decoding="async"></figure>
+        <figure class="tirage telephone" data-tirage="1"><img src="img/ironeo-progression.webp" alt="Ironeo : courbe de progression sur trois mois, plus 14 %" width="560" height="1145" decoding="async"></figure>
+        <figure class="tirage telephone" data-tirage="2"><img src="img/ironeo-recuperation.webp" alt="Ironeo : carte des muscles travaillés et de leur récupération" width="560" height="1161" decoding="async"></figure></div>
+    </article>
 
-    <!-- Script personnalisé (placé à la fin pour de meilleures performances) -->
-    <script src="js/script.js"></script>
+    <article class="etape" id="koacheo" data-escale="koacheo" data-cote="d">
+      <div class="fiche">
+        <h2><span>Koacheo</span></h2>
+        <p class="phrase">Le logiciel des coachs sportifs en ligne.</p>
+        <a class="lien" href="https://koacheo.com" target="_blank" rel="noopener">koacheo.com</a>
+        <details>
+          <summary class="lien">En savoir plus</summary>
+          <div class="plus">
+            <p><b>Depuis l’automne 2026</b><br>Logiciel par abonnement<br>Cofondateur, développeur, refonte visuelle</p>
+            <p>Le coach suit tous ses élèves au même endroit, chaque élève retrouve ses séances dans l’app. Né du code d’Ironeo, en ligne depuis novembre 2026. La refonte visuelle de décembre est de moi.</p>
+            <p><b>Le choix assumé</b><br>L’assistant IA ne lit le dossier d’un élève qu’avec son accord, et ne rédige que des brouillons : le coach garde la main.</p>
+            <p class="outils">React, Express, SQLite, Stripe</p>
+          </div>
+        </details>
+      </div>
+      <div class="tirages"><figure class="tirage" data-tirage="0"><img src="img/koacheo-espace.webp" alt="Koacheo : la liste « À traiter » du coach et la séance guidée de l’élève sur téléphone" width="1600" height="890" decoding="async"></figure></div>
+    </article>
 
+    <article class="etape" id="cea" data-escale="cea" data-cote="g">
+      <div class="fiche">
+        <h2><span>Bactéries,</span> <span>CEA</span></h2>
+        <p class="phrase">Reconnaître des bactéries sur des images prises sans lentille.</p>
+        <details>
+          <summary class="lien">En savoir plus</summary>
+          <div class="plus">
+            <p><b>Avril à juin 2025</b><br>Stage de dix semaines<br>Stagiaire en intelligence artificielle</p>
+            <p>Pour le projet européen SIMBLE, j’ai préparé les données et optimisé des modèles de classification. Puis testé une autre piste : lire le signal lumineux dans le temps plutôt que l’image seule.</p>
+            <p class="outils">Python, PyTorch</p>
+          </div>
+        </details>
+      </div>
+      <div class="tirages"><figure class="tirage encre" data-tirage="0"><img src="img/cea.webp" alt="Montage d’imagerie sans lentille : source lumineuse, boîte de Petri et capteur" width="1000" height="477" decoding="async"></figure></div>
+    </article>
+  </section>
+  <section class="parcours" id="parcours" data-escale="parcours" aria-labelledby="titre-parcours">
+    <h2 id="titre-parcours">Parcours</h2>
+    <ol id="etapes">
+      <li><div class="etiquette"><p>2023 – 2026</p><h3>BUT Informatique</h3><p>IUT2 de Grenoble</p></div></li>
+      <li><div class="etiquette"><p>Printemps 2025</p><h3>CEA</h3><p>Stage de dix semaines</p></div></li>
+      <li><div class="etiquette"><p>2025 – 2026</p><h3>Université du <br>Québec à Chicoutimi</h3><p>Dernière année du BUT, en échange</p></div></li>
+      <li><div class="etiquette"><p>Depuis le printemps 2026</p><h3>Hyrid</h3><p>Cofondateur, avec trois associés</p></div></li>
+    </ol>
+    <div class="trajet" id="trajet"><svg class="route" id="route" aria-hidden="true"></svg></div>
+  </section>
+  <section class="savoirs" id="competences" data-escale="competences" aria-labelledby="titre-competences">
+    <div class="strate titre" style="--n:0;--teinte:#ffffff"><i class="fond" aria-hidden="true"></i><h2 id="titre-competences">Compétences</h2></div>
+    <dl>
+      <div class="strate" style="--n:1;--teinte:#fff0f2"><i class="fond" aria-hidden="true"></i><dt>Web</dt><dd>TypeScript, React, Next.js, Node.js</dd></div>
+      <div class="strate" style="--n:2;--teinte:#ffdbe0"><i class="fond" aria-hidden="true"></i><dt>Mobile</dt><dd>Capacitor, iOS, Android</dd></div>
+      <div class="strate" style="--n:3;--teinte:#ffbcc6"><i class="fond" aria-hidden="true"></i><dt>Données</dt><dd>MongoDB, SQL, Meilisearch</dd></div>
+      <div class="strate" style="--n:4;--teinte:#ff8fa0"><i class="fond" aria-hidden="true"></i><dt>IA</dt><dd>Python, PyTorch, scikit-learn</dd></div>
+      <div class="strate" style="--n:5;--teinte:#dd0f29"><i class="fond" aria-hidden="true"></i><dt>Mise en ligne</dt><dd>Docker, Linux, CI/CD</dd></div>
+    </dl>
+  </section>
+  <section class="etape contact" id="contact" data-escale="contact" data-cote="d" aria-labelledby="titre-contact">
+    <div class="fiche">
+      <h2 id="titre-contact">Un projet, <br>une question ?</h2>
+      <button class="email" id="email" type="button">adrien.leglise2@gmail.com</button>
+      <p class="reseaux">
+        <a class="lien" href="https://www.linkedin.com/in/adrien-leglise-b38b7b335/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="lien" href="https://github.com/AdrienLgls" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <figure class="medaillon" id="medaillon">
+      <span><img src="img/adrien.webp" alt="Adrien Leglise, de face" width="694" height="907" decoding="async"></span>
+    </figure>
+  </section>
+</main>
+
+<canvas id="mouette" aria-hidden="true"></canvas>
+<p class="annonce" id="annonce" role="status"></p>
 </body>
 </html>
