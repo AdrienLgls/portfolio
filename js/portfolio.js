@@ -8,7 +8,7 @@
   /* Chaque arrêt de la caméra : cadrage [gauche, haut, droite, bas] autour de l'île,
      puis place, largeur et angle des photos posées sur la carte, dans l'ordre de la page. */
   const E = {
-    hyrid: { cadrage: [-84, -114, 254, 146], tirages: [{ x: 146, y: 76, l: 205, a: 2.2 }] },
+    hyrid: { cadrage: [-108, -116, 254, 146], tirages: [{ x: 146, y: 76, l: 205, a: 2.2 }] },
     ironeo: { cadrage: [-130, -98, 256, 186], tirages: [{ x: 50, y: 108, l: 68, a: -7 }, { x: 214, y: 70, l: 74, a: 7 }, { x: 132, y: 86, l: 84, a: 0 }] },
     koacheo: { cadrage: [-114, -84, 262, 180], tirages: [{ x: 138, y: 108, l: 240, a: -2 }] },
     cea: { cadrage: [-78, -78, 224, 144], tirages: [{ x: 132, y: 96, l: 176, a: 2 }] },
@@ -68,7 +68,7 @@
   const carteY = (Y, c, h = ILES) => c.y + (Y - H / 2) / (c.z * grand(h));
   /* Place du nom de chaque île, depuis son centre : [paysage, portrait]. */
   const NOMS = {
-    hyrid: [[34, 92], [36, 92]], ironeo: [[14, 116], [6, 112]], koacheo: [[0, 104], [0, 104]], cea: [[0, 94], [0, 100]],
+    hyrid: [[62, 88], [62, 88]], ironeo: [[14, 116], [6, 112]], koacheo: [[0, 104], [0, 104]], cea: [[0, 94], [0, 100]],
   };
   /* Demi-largeur de chaque nom, pour un texte de 21 unités : la feuille du dessus s'étend dessous. */
   const LARGES = { hyrid: 27, ironeo: 32, koacheo: 44, cea: 74 };
@@ -219,7 +219,7 @@
     const vue = (x, y) => [(VUE[0] + x - 720) * kx, VUE[1] + y - 450], pres = (o, x, y) => [o.x + x * o.e, o.y + y * o.e];
     const { cea, hyrid } = ile;
     if (haut) return { cles: [[-640, 0.5 * demiH], [-430, 0.2 * demiH], pres(cea, -4, 106), pres(cea, 128, 30), [30, -0.5 * demiH], pres(hyrid, 92, -118)], relais: [1, 2, 4, 5] };
-    const but = vue(150, 474), uqac = vue(852, 650), port = pres(hyrid, -92, 114), serre = max(0, 1 / z0 - 1); // petit écran : le texte prend plus de place sur la carte
+    const but = vue(150, 474), uqac = vue(852, 650), port = pres(hyrid, -44, 106), serre = max(0, 1 / z0 - 1); // petit écran : le texte prend plus de place sur la carte
     return {
       cles: [vue(-80, 620), but, vue(352, 346), pres(cea, 2, 100), vue(762, 346), vue(806, 498), uqac, vue(946, 702), port], relais: [1, 3, 6, 8],
       noms: [[but[0], but[1] + 24, 'g'], [cea.x - 122 - 60 * serre, cea.y + 166 + 10 * serre, 'g'], [uqac[0] - 30, uqac[1] - 40, 'd'], [port[0] + 34, port[1] + 6, 'g']],
