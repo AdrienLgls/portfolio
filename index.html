@@ -23,15 +23,17 @@
 <link rel="stylesheet" href="css/style.css">
 <noscript><link rel="stylesheet" href="css/sans-script.css"></noscript>
 <script>
-/* Le nom et les îles sont posés par le script : ils attendent d'être à leur place pour apparaître. */
-document.documentElement.classList.add('attente');
-setTimeout(function () { document.documentElement.classList.remove('attente'); }, 4000);
+/* Le nom attend sa police ; les îles et les photos attendent que portfolio.js les pose sur la carte. */
+document.documentElement.classList.add('sans-nom', 'attente');
+setTimeout(function () { document.documentElement.classList.remove('sans-nom', 'attente'); }, 4000);
+/* L'ouvrier qui découpe la carte se charge en même temps que le reste. */
+try { (window.ouvrier = new Worker('js/ouvrier.js')).onerror = function () { window.ouvrier = null; }; } catch (e) { window.ouvrier = null; }
 </script>
-<script defer src="js/mouette.js"></script>
-<script defer src="js/iles.js"></script>
-<script defer src="js/vagues.js"></script>
-<script defer src="js/carte.js"></script>
-<script defer src="js/portfolio.js"></script>
+<script defer fetchpriority="high" src="js/mouette.js"></script>
+<script defer fetchpriority="high" src="js/iles.js"></script>
+<script defer fetchpriority="high" src="js/vagues.js"></script>
+<script defer fetchpriority="high" src="js/carte.js"></script>
+<script defer fetchpriority="high" src="js/portfolio.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Adrien Leglise","url":"https://adrienlgls.github.io/portfolio/","jobTitle":"Développeur full-stack","worksFor":{"@type":"Organization","name":"Hyrid","url":"https://hyrid.fr"},"sameAs":["https://github.com/AdrienLgls","https://www.linkedin.com/in/adrien-leglise-b38b7b335/"]}</script>
 </head>
 <body>
@@ -56,6 +58,29 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
         <p class="intro-liens"><a class="lien" href="#projets">Voir les projets</a><a class="lien" href="#contact">Me contacter</a></p>
       </div>
     </div>
+    <script>
+    /* Le nom : deux lignes serrées, posées sur l'introduction. Calculé ici, il est en place dès le premier affichage, sans attendre
+       les autres scripts ; portfolio.js reprend le même calcul quand la fenêtre change. */
+    window.poserNom = function () {
+      var html = document.documentElement, L = html.clientWidth, H = innerHeight, haut = L / H < 1.15;
+      var m = parseFloat(getComputedStyle(document.getElementById('barre')).paddingLeft);
+      /* En paysage les îles s'écartent avec la largeur ; en portrait tout tient dans la largeur. */
+      var z0 = haut ? L / 780 : Math.min(L / 1440, H / 900), kx = haut ? 1 : Math.min(1.4, Math.max(1, L / z0 / 1440));
+      var bord = haut ? m : Math.max(m, L / 2 - 662 * kx * z0);
+      html.style.setProperty('--g', bord + 'px');
+      var dessus = document.querySelector('.intro').offsetTop, t = haut ? Math.min((L - m * 2) / 3.55, H * 0.13) : Math.min(172 * z0, (dessus - H * 0.41) / 1.98);
+      var y2 = dessus - t * 0.33, y1 = y2 - t * 0.85;
+      var c = document.createElement('canvas').getContext('2d');
+      c.font = '800 100px Bricolage, system-ui, sans-serif';
+      var a = c.measureText('A'), h = a.fontBoundingBoxAscent / 100, base = (1 - h - a.fontBoundingBoxDescent / 100) / 2 + h;
+      document.querySelectorAll('.nom span').forEach(function (e, n) {
+        e.style.fontSize = t + 'px'; e.style.left = bord - t * 0.046 + 'px'; e.style.top = (n ? y2 : y1) - t * base + 'px';
+      });
+      return { L: L, H: H, haut: haut, m: m, z0: z0, kx: kx, t: t, y1: y1 };
+    };
+    poserNom();
+    document.fonts.load('800 1em Bricolage').catch(function () {}).then(function () { poserNom(); document.documentElement.classList.remove('sans-nom'); });
+    </script>
     <nav class="iles" id="iles" aria-label="Les projets, une île chacun">
       <a href="#hyrid" data-ile="hyrid">Hyrid</a>
       <a href="#ironeo" data-ile="ironeo">Ironeo</a>
@@ -78,7 +103,7 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
           </div>
         </details>
       </div>
-      <div class="tirages"><figure class="tirage" data-tirage="0"><img src="img/hyrid-site.webp" alt="Page d’accueil de hyrid.fr : le mot HYRID en encre noire brillante sur fond blanc" width="1600" height="1000" decoding="async"></figure></div>
+      <div class="tirages"><figure class="tirage" data-tirage="0"><picture><source type="image/avif" srcset="img/hyrid-site-700.avif 700w, img/hyrid-site-1080.avif 1080w, img/hyrid-site-1600.avif 1600w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 90vw, 33vw"><img src="img/hyrid-site.webp" alt="Page d’accueil de hyrid.fr : le mot HYRID en encre noire brillante sur fond blanc" width="1600" height="1000" loading="lazy" fetchpriority="low" decoding="async"></picture></figure></div>
     </article>
 
     <article class="etape" id="ironeo" data-escale="ironeo" data-cote="g">
@@ -97,9 +122,9 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
           </div>
         </details>
       </div>
-      <div class="tirages"><figure class="tirage telephone" data-tirage="0"><img src="img/ironeo-seance.webp" alt="Ironeo : séance guidée avec minuteur de repos" width="369" height="811" decoding="async"></figure>
-        <figure class="tirage telephone" data-tirage="1"><img src="img/ironeo-progression.webp" alt="Ironeo : courbe de progression sur trois mois, plus 14 %" width="560" height="1145" decoding="async"></figure>
-        <figure class="tirage telephone" data-tirage="2"><img src="img/ironeo-recuperation.webp" alt="Ironeo : carte des muscles travaillés et de leur récupération" width="560" height="1161" decoding="async"></figure></div>
+      <div class="tirages"><figure class="tirage telephone" data-tirage="0"><picture><source type="image/avif" srcset="img/ironeo-seance-369.avif 369w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 30vw, 13vw"><img src="img/ironeo-seance.webp" alt="Ironeo : séance guidée avec minuteur de repos" width="369" height="811" loading="lazy" fetchpriority="low" decoding="async"></picture></figure>
+        <figure class="tirage telephone" data-tirage="1"><picture><source type="image/avif" srcset="img/ironeo-progression-360.avif 360w, img/ironeo-progression-560.avif 560w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 30vw, 13vw"><img src="img/ironeo-progression.webp" alt="Ironeo : courbe de progression sur trois mois, plus 14 %" width="560" height="1145" loading="lazy" fetchpriority="low" decoding="async"></picture></figure>
+        <figure class="tirage telephone" data-tirage="2"><picture><source type="image/avif" srcset="img/ironeo-recuperation-360.avif 360w, img/ironeo-recuperation-560.avif 560w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 30vw, 13vw"><img src="img/ironeo-recuperation.webp" alt="Ironeo : carte des muscles travaillés et de leur récupération" width="560" height="1161" loading="lazy" fetchpriority="low" decoding="async"></picture></figure></div>
     </article>
 
     <article class="etape" id="koacheo" data-escale="koacheo" data-cote="d">
@@ -117,7 +142,7 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
           </div>
         </details>
       </div>
-      <div class="tirages"><figure class="tirage" data-tirage="0"><img src="img/koacheo-espace.webp" alt="Koacheo : la liste « À traiter » du coach et la séance guidée de l’élève sur téléphone" width="1600" height="890" decoding="async"></figure></div>
+      <div class="tirages"><figure class="tirage" data-tirage="0"><picture><source type="image/avif" srcset="img/koacheo-espace-700.avif 700w, img/koacheo-espace-1080.avif 1080w, img/koacheo-espace-1600.avif 1600w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 90vw, 37vw"><img src="img/koacheo-espace.webp" alt="Koacheo : la liste « À traiter » du coach et la séance guidée de l’élève sur téléphone" width="1600" height="890" loading="lazy" fetchpriority="low" decoding="async"></picture></figure></div>
     </article>
 
     <article class="etape" id="cea" data-escale="cea" data-cote="g">
@@ -133,7 +158,7 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
           </div>
         </details>
       </div>
-      <div class="tirages"><figure class="tirage encre" data-tirage="0"><img src="img/cea.webp" alt="Montage d’imagerie sans lentille : source lumineuse, boîte de Petri et capteur" width="1000" height="477" decoding="async"></figure></div>
+      <div class="tirages"><figure class="tirage encre" data-tirage="0"><picture><source type="image/avif" srcset="img/cea-700.avif 700w, img/cea-1000.avif 1000w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 90vw, 33vw"><img src="img/cea.webp" alt="Montage d’imagerie sans lentille : source lumineuse, boîte de Petri et capteur" width="1000" height="477" loading="lazy" fetchpriority="low" decoding="async"></picture></figure></div>
     </article>
   </section>
   <section class="parcours" id="parcours" data-escale="parcours" aria-labelledby="titre-parcours">
@@ -166,7 +191,7 @@ setTimeout(function () { document.documentElement.classList.remove('attente'); }
       </p>
     </div>
     <figure class="medaillon" id="medaillon">
-      <span><img src="img/adrien.webp" alt="Adrien Leglise, de face" width="694" height="907" decoding="async"></span>
+      <span><picture><source type="image/avif" srcset="img/adrien-460.avif 460w, img/adrien-694.avif 694w" sizes="(max-width: 899px), (max-aspect-ratio: 23/20) 48vw, 29vw"><img src="img/adrien.webp" alt="Adrien Leglise, de face" width="694" height="907" loading="lazy" fetchpriority="low" decoding="async"></picture></span>
     </figure>
   </section>
 </main>

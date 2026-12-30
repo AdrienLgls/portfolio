@@ -25,6 +25,7 @@ body {
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img, svg, canvas { display: block; max-width: 100%; }
+picture { display: contents; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3 { font-family: var(--titre); font-optical-sizing: auto; font-weight: 750; line-height: 1; letter-spacing: -0.018em; text-wrap: balance; }
@@ -54,7 +55,7 @@ p { text-wrap: pretty; }
 }
 html { background: #fff; scroll-behavior: smooth; }
 html.sur-ile { cursor: pointer; }
-.attente :is(.devant, .iles, .tirage, .trajet, .medaillon) { visibility: hidden; }
+.sans-nom .devant, .attente :is(.iles, .tirage, .trajet, .medaillon) { visibility: hidden; }
 body { background: transparent; overflow-x: clip; font-weight: 500; }
 #carte { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 #mouette { position: fixed; left: 0; top: 0; z-index: 27; max-width: none; pointer-events: none; will-change: transform; }
