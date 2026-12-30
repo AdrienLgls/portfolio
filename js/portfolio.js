@@ -76,32 +76,17 @@
   let releve = null, prete = false, qualite = 1;
   let escales = [], ancres = [];
 
-  const mesure = document.createElement('canvas').getContext('2d');
-  function ligneDeBase() {
-    mesure.font = '800 100px Bricolage, system-ui, sans-serif';
-    const t = mesure.measureText('A'), a = t.fontBoundingBoxAscent / 100, d = t.fontBoundingBoxDescent / 100;
-    return (1 - a - d) / 2 + a;
-  }
   const regler = () => { camVue = null; carte.dimensionner(L, H, min(window.devicePixelRatio || 1, calme ? 2 : 1.5) * qualite); }; // la toile s'efface : à repeindre
 
   const vueEntiere = () => ({ x: (L / 2 - centre[0]) / z0, y: (H / 2 - centre[1]) / z0, z: z0 });
   function composer() {
-    L = racine.clientWidth; H = window.innerHeight;
-    haut = L / H < 1.15; etroit = debout.matches;
+    const nom = window.poserNom(); // écrite dans la page, pour que le nom s'affiche sans attendre ce script
+    ({ L, H, haut, m, z0, kx } = nom);
+    etroit = debout.matches;
     bandeMin = etroit ? round(H * 0.42) : H;
-    m = parseFloat(getComputedStyle(barre).paddingLeft);
-    /* En paysage les îles s'écartent avec la largeur ; en portrait tout tient dans la largeur. */
-    z0 = haut ? L / 780 : min(L / 1440, H / 900);
-    kx = haut ? 1 : borne(L / z0 / 1440, 1, 1.4);
-    const bord = haut ? m : max(m, L / 2 - 662 * kx * z0);
-    racine.style.setProperty('--g', `${bord}px`);
-    /* Le nom : deux lignes serrées, posées sur l'introduction. */
-    const dessus = intro.offsetTop, t = haut ? min((L - m * 2) / 3.55, H * 0.13) : min(172 * z0, (dessus - H * 0.41) / 1.98);
-    const y2 = dessus - t * 0.33, y1 = y2 - t * 0.85, a = 70, b = y1 - t * 0.78;
+    const a = 70, b = nom.y1 - nom.t * 0.78;
     centre = [L / 2, haut ? (a + b) / 2 : H / 2];
     demiH = haut ? (b - a) / 2 / z0 : 450;
-    const base = ligneDeBase();
-    lettres.forEach((el, n) => Object.assign(el.style, { fontSize: `${t}px`, left: `${bord - t * 0.046}px`, top: `${(n ? y2 : y1) - t * base}px` }));
     contact = { x: 0, y: haut ? demiH + 900 : 1500, r: 104 };
     carte.rond = [contact.x, contact.y, contact.r, 1];
     carte.trame = 1 / z0;
@@ -344,6 +329,7 @@
   }
 
   /* ---------- Îles : survol, force, choix au clic ---------- */
+  let eclaire = false; // une île change de couleur ou se soulève
   const forces = allumer(A.ORDRE, 1), forcesVues = new Float32Array(NB + 2).fill(-1);
   let survol = -1;
   function distance(x, y) {
@@ -366,6 +352,7 @@
       forces[n] = calme ? v : forces[n] + (v - forces[n]) * (1 - exp(-dt * 7));
       if (abs(forces[n] - forcesVues[n]) > 0.004) change = true;
     }
+    eclaire = change;
     if (!change) return;
     forcesVues.set(forces);
     carte.forces(forces);
@@ -616,6 +603,7 @@
     carte.gauche = deplier(a.voile[0], c.voile[0], t);
     carte.droite = deplier(a.voile[1], c.voile[1], t).map((v) => L - v);
   }
+  let peinte = 0, bandeVue = 0;
   function peindre() {
     const tourne = abs(regard[0] - regardVu[0]) + abs(regard[1] - regardVu[1]) > 0.002;
     const change = tourne || !camVue || abs(cam.x - camVue.x) * cam.z > 0.02 || abs(cam.y - camVue.y) * cam.z > 0.02 || abs(cam.z / camVue.z - 1) > 0.00004 || position !== camVue.s;
@@ -626,6 +614,12 @@
       if (prete && eau.eveil) { eau.suivre(releve, camEau || cam, cam, L, H); camEau = { ...cam }; }
     }
     if (!prete || (carte.fixe && !change)) return;
+    /* Rien ne bouge que la mer, qui respire lentement : trente images par seconde suffisent. Sous les vagues des compétences, aucune. */
+    if (!calme && !carte.fixe) {
+      if (scrollY > plein[0] && scrollY < plein[1]) return;
+      if (!change && !eclaire && !eau.eveil && ouverture === 1 && bande === bandeVue && avant - peinte < 28) return;
+    }
+    peinte = avant; bandeVue = bande;
     carte.regard = regard;
     carte.houle(eau);
     carte.peindre(cam, min(H, bande + 44));
@@ -700,12 +694,11 @@
   /* La découpe se fait à côté, dans un ouvrier : la page reste fluide. Là où il est interdit, elle avance ici par petites tranches. */
   const pause = () => new Promise((f) => setTimeout(f)), prochaine = () => new Promise((f) => { requestAnimationFrame(f); setTimeout(f, 120); });
   const attentes = new Map();
-  let releveDe = '', grain = null, ouvrier = null, commandes = 0;
-  try {
-    ouvrier = new Worker('js/ouvrier.js');
+  let releveDe = '', grain = null, ouvrier = window.ouvrier, commandes = 0; // lancé dès l'en-tête de la page
+  if (ouvrier) {
     ouvrier.onmessage = ({ data }) => { attentes.get(data.cle).ok(data); attentes.delete(data.cle); };
     ouvrier.onerror = (e) => { e.preventDefault(); ouvrier = null; for (const { non } of attentes.values()) non(e); attentes.clear(); };
-  } catch (e) { ouvrier = null; }
+  }
   const confier = (travail) => new Promise((ok, non) => {
     if (!ouvrier) { non(new Error('sans ouvrier')); return; }
     const cle = ++commandes;
